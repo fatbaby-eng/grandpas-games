@@ -1,28 +1,12 @@
 # Peek-a-Boo: what's left to record
 
-As of December 2, 2026. 125 of 138 voice lines are done. These 13 remain. Read them in this order with a short pause between lines; one long take is fine. Save the take (or the clips) anywhere under `recordings/raw/`.
+As of December 2, 2026 the voice is complete: all 138 lines are recorded, verified, and built into the game. What follows is optional.
 
 ## Voice lines (13)
 
 | # | Line to read | Save as |
 |---|---|---|
-| 1 | Where did Firetruck go? *(this one got cut off at the end of the November take)* | `where_did_firetruck_go` |
-| 2 | Find the red gift! | `find_the_red_gift` |
-| 3 | Find the blue gift! | `find_the_blue_gift` |
-| 4 | Dino! *(like you just spotted him)* | `dino` |
-| 5 | Find Dino! | `find_dino` |
-| 6 | Watch Dino hide! *(a stage whisper)* | `watch_dino_hide` |
-| 7 | Where did Dino go? *(real peek-a-boo voice)* | `where_did_dino_go` |
-| 8 | Tap the big Dino! *(big voice)* | `tap_the_big_dino` |
-| 9 | Tap the little Dino! *(little voice)* | `tap_the_little_dino` |
-| 10 | Two dinos! A pair! | `two_dinos_a_pair` |
-| 11 | Dino goes in the barn! | `dino_goes_in_the_barn` |
-| 12 | D is for Dino. Find Dino! *(say the letter, then the name)* | `d_is_for_dino_find_dino` |
-| 13 | D is for Dino! | `d_is_for_dino` |
-
-## Sounds and music (optional, 16)
-
-The game makes these with beeps today. Any you record take over. Same folder, same build.
+| 1 | Where did Frecord take over. Same folder, same build.
 
 | Make this | Save as |
 |---|---|

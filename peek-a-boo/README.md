@@ -68,12 +68,10 @@ To publish on toddboswell.com, upload `index.html` as `/peek-a-boo/index.html`.
 
    Needs `node` and `ffmpeg`. Lines without a clip keep the phone's built-in voice.
 
-### Still to record (13)
+### Voice: complete
 
-`where_did_firetruck_go`, `find_the_red_gift`, `find_the_blue_gift`, and
-Dino's ten: `dino`, `find_dino`, `watch_dino_hide`, `where_did_dino_go`,
-`tap_the_big_dino`, `tap_the_little_dino`, `two_dinos_a_pair`,
-`dino_goes_in_the_barn`, `d_is_for_dino_find_dino`, `d_is_for_dino`.
+All 138 lines are recorded and built in (October to December 2026). The one
+thing left to make, if you want to, is the sound effects and music below.
 
 ## Sound effects and music
 
