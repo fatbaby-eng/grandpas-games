@@ -68,10 +68,15 @@ To publish on toddboswell.com, upload `index.html` as `/peek-a-boo/index.html`.
 
    Needs `node` and `ffmpeg`. Lines without a clip keep the phone's built-in voice.
 
-### Voice: complete
+### Voice: 138 of 234 lines recorded
 
-All 138 lines are recorded and built in (October to December 2026). The one
-thing left to make, if you want to, is the sound effects and music below.
+The 138 names and prompts are done (October to December 2026). A fourth tier,
+**Feedback**, was added on December 2: the 96 lines the game used to compose on
+the spot in the phone's voice (every "Peek-a-boo, Duck!", every "That's Owl!
+Where's Sheep?", every cheer). They are built from fixed pieces so that 18 clips
+cover the 81 wrong-tap combinations. Until a piece is recorded, that whole
+sentence falls back to the phone's voice, never half and half. `RECORD-NEXT.md`
+has the list; `RECORD-NEXT-lines.txt` is the same lines bare, for a studio tool.
 
 ## Sound effects and music
 

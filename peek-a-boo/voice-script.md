@@ -184,6 +184,109 @@ Eighty-nine clips. A second sitting. Anything you skip stays in the phone's voic
 | `b_is_for_baker_find_baker` | B is for Baker. Find Baker! |
 | `b_is_for_baker` | B is for Baker! |
 
+## Tier 4. Feedback
+
+Ninety-six clips. These are the lines the game used to make up on the spot in the phone's voice: every reveal, every wrong tap, every cheer. Group reads work well: all nine “Peek-a-boo” lines in a row, then all nine “There you are”, and so on.
+
+| File name | Line to read |
+|---|---|
+| `peek_a_boo_duck` | Peek-a-boo, Duck! |
+| `peek_a_boo_piggy` | Peek-a-boo, Piggy! |
+| `peek_a_boo_owl` | Peek-a-boo, Owl! |
+| `peek_a_boo_horse` | Peek-a-boo, Horse! |
+| `peek_a_boo_sheep` | Peek-a-boo, Sheep! |
+| `peek_a_boo_tractor` | Peek-a-boo, Tractor! |
+| `peek_a_boo_train` | Peek-a-boo, Train! |
+| `peek_a_boo_firetruck` | Peek-a-boo, Firetruck! |
+| `peek_a_boo_dino` | Peek-a-boo, Dino! |
+| `there_you_are_duck` | There you are, Duck! |
+| `there_you_are_piggy` | There you are, Piggy! |
+| `there_you_are_owl` | There you are, Owl! |
+| `there_you_are_horse` | There you are, Horse! |
+| `there_you_are_sheep` | There you are, Sheep! |
+| `there_you_are_tractor` | There you are, Tractor! |
+| `there_you_are_train` | There you are, Train! |
+| `there_you_are_firetruck` | There you are, Firetruck! |
+| `there_you_are_dino` | There you are, Dino! |
+| `hi_duck` | Hi Duck! |
+| `hi_piggy` | Hi Piggy! |
+| `hi_owl` | Hi Owl! |
+| `hi_horse` | Hi Horse! |
+| `hi_sheep` | Hi Sheep! |
+| `hi_tractor` | Hi Tractor! |
+| `hi_train` | Hi Train! |
+| `hi_firetruck` | Hi Firetruck! |
+| `hi_dino` | Hi Dino! |
+| `that_s_duck` | That's Duck! |
+| `that_s_piggy` | That's Piggy! |
+| `that_s_owl` | That's Owl! |
+| `that_s_horse` | That's Horse! |
+| `that_s_sheep` | That's Sheep! |
+| `that_s_tractor` | That's Tractor! |
+| `that_s_train` | That's Train! |
+| `that_s_firetruck` | That's Firetruck! |
+| `that_s_dino` | That's Dino! |
+| `that_s_baker` | That's Baker! |
+| `where_s_duck` | Where's Duck? |
+| `where_s_piggy` | Where's Piggy? |
+| `where_s_owl` | Where's Owl? |
+| `where_s_horse` | Where's Horse? |
+| `where_s_sheep` | Where's Sheep? |
+| `where_s_tractor` | Where's Tractor? |
+| `where_s_train` | Where's Train? |
+| `where_s_firetruck` | Where's Firetruck? |
+| `where_s_dino` | Where's Dino? |
+| `duck_is_different` | Duck is different! |
+| `piggy_is_different` | Piggy is different! |
+| `owl_is_different` | Owl is different! |
+| `horse_is_different` | Horse is different! |
+| `sheep_is_different` | Sheep is different! |
+| `tractor_is_different` | Tractor is different! |
+| `train_is_different` | Train is different! |
+| `firetruck_is_different` | Firetruck is different! |
+| `dino_is_different` | Dino is different! |
+| `duck_comes_next` | Duck comes next! |
+| `piggy_comes_next` | Piggy comes next! |
+| `owl_comes_next` | Owl comes next! |
+| `horse_comes_next` | Horse comes next! |
+| `sheep_comes_next` | Sheep comes next! |
+| `tractor_comes_next` | Tractor comes next! |
+| `train_comes_next` | Train comes next! |
+| `firetruck_comes_next` | Firetruck comes next! |
+| `dino_comes_next` | Dino comes next! |
+| `red` | Red! |
+| `blue` | Blue! |
+| `green` | Green! |
+| `yellow` | Yellow! |
+| `purple` | Purple! |
+| `pink` | Pink! |
+| `that_s_the_red_one` | That's the red one. |
+| `that_s_the_blue_one` | That's the blue one. |
+| `that_s_the_green_one` | That's the green one. |
+| `that_s_the_yellow_one` | That's the yellow one. |
+| `that_s_the_purple_one` | That's the purple one. |
+| `that_s_the_pink_one` | That's the pink one. |
+| `not_there` | Not there! |
+| `listen_again` | Listen again! |
+| `that_s_it` | That's it! |
+| `look_at_the_shape` | Look at the shape! |
+| `that_s_the_big_one` | That's the big one. |
+| `that_s_the_little_one` | That's the little one. |
+| `let_s_count` | Let's count! |
+| `hmm_look_again` | Hmm, look again. |
+| `three_clean_rounds_in_a_row` | Three clean rounds in a row! |
+| `way_to_go_baker` | Way to go, Baker! |
+| `baker_found_them_all` | Baker found them all! |
+| `grandpa_s_so_proud` | Grandpa's so proud! |
+| `you_did_it_baker` | You did it, Baker! |
+| `amazing_baker` | Amazing, Baker! |
+| `baker_counted_them_all` | Baker counted them all! |
+| `what_a_counter_baker` | What a counter, Baker! |
+| `baker_said_hi_to_everyone` | Baker said hi to everyone! |
+| `baker_looks_so_silly` | Baker looks so silly! |
+| `looking_fancy_baker` | Looking fancy, Baker! |
+| `so_cute_baker` | So cute, Baker! |
+
 ## Not on the list
 
-The little corrections ("That's Duck! Where's Owl?", "That's the blue one. Find red!") come in hundreds of combinations, so they stay in the phone's voice. If there's one Baker hears a lot and you want it in yours, tell me the line and I'll add it to the manifest.
+Nothing. Every line the game can say is now on this list. The only things it still synthesizes are the sound effects and music, which have their own tier in `voice-script.html`.

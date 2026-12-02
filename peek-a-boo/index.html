@@ -546,6 +546,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
       { id: "flower", name: "Flower", emoji: "\uD83C\uDF3B" },
       { id: "heart", name: "Heart", emoji: "\u2764" },
     ];
+    var SILLY_LINES = ["Baker looks so silly!", "Looking fancy, Baker!", "So cute, Baker!"];
     var SILLY_MESSAGES = [
       "Baker looks so silly! \uD83D\uDE02",
       "Haha! Baker with a {name}!",
@@ -558,6 +559,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
       "Close! That\u2019s {name}. \uD83D\uDC42",
     ];
     var BUTTERFLY_COLORS = ["\uD83E\uDD8B","\uD83C\uDF3C","\uD83C\uDF3B","\uD83C\uDF3A","\uD83C\uDF37","\uD83D\uDC90"];
+    var COUNT_CHEERS_SPOKEN = ["Baker counted them all!", "What a counter, Baker!"];
     var COUNT_CHEERS = [
       "Baker counted them all! \uD83C\uDF1F",
       "{total} butterflies! Amazing! \uD83E\uDD8B",
@@ -1071,23 +1073,40 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
     var voiceEnabled = true;
     function voiceKey(text) { return String(text).toLowerCase().replace(/[\u2019\u2018]/g, "'").replace(/\s+/g, " ").replace(/[.!?\s]+$/, "").trim(); }
     var clipAudio = null;
-    function speak(text) {
-      if (!voiceEnabled || !text) return;
+    function stopVoice() {
+      try { if (clipAudio) { clipAudio.onended = null; clipAudio.pause(); clipAudio = null; } } catch (e) {}
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    /* say(["That's Duck!", "Where's Owl?"]): each piece is a recorded clip, played
+       back to back. If any piece has no recording yet, the whole sentence goes to
+       the device voice instead, so nothing is half Grandpa and half robot. */
+    function say(parts) {
+      if (!voiceEnabled) return;
+      parts = (Array.isArray(parts) ? parts : [parts]).filter(Boolean).map(String);
+      if (!parts.length) return;
+      var keys = parts.map(voiceKey);
+      stopVoice();
       try {
-        var key = voiceKey(text);
-        if (VOICE_CLIPS[key]) {
-          if (clipAudio) { clipAudio.pause(); }
-          clipAudio = new Audio(VOICE_CLIPS[key]);
-          clipAudio.play().catch(function() {});
+        if (keys.every(function(k) { return VOICE_CLIPS[k]; })) {
+          var i = 0;
+          var next = function() {
+            if (i >= keys.length) return;
+            var a = new Audio(VOICE_CLIPS[keys[i++]]);
+            clipAudio = a;
+            a.onended = function() { setTimeout(next, 140); };
+            a.play().catch(function() { next(); });
+          };
+          next();
           return;
         }
+        if (location.hash === "#debug") (window.__peekTTS = window.__peekTTS || []).push(parts.join(" "));
         if (!window.speechSynthesis) return;
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
+        var u = new SpeechSynthesisUtterance(parts.join(" "));
         u.lang = "en-US"; u.rate = 0.92; u.pitch = 1.12;
         window.speechSynthesis.speak(u);
       } catch (e) {}
     }
+    function speak(text) { say([text]); }
 
     /* ===== ONE CARD FOR EVERY COVERED LEVEL =====
        cover: what hides the friend. reveal: what pops out. peekContent: the
@@ -1974,9 +1993,11 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
         else cheer = pick(BAKER_CHEERS);
         var nextIdx = levelPick === "mix" ? mixIndex : null;
         var nextLevel = LEVELS[nextLevelId(nextIdx || 0)];
+        var spokenCheer = r.level === "counting" ? pick(COUNT_CHEERS_SPOKEN) : (r.level === "sayhi" ? "Baker said hi to everyone!" : cheer.replace(/\s*[^\x00-\x7F\u2019']+\s*$/, "").trim());
         setTimeout(function() {
           snd.playCelebration();
           setCelebration({ cheer: cheer, badges: badges, offer: offer, nextLevel: nextLevel });
+          setTimeout(function() { say(offer ? [spokenCheer, "Three clean rounds in a row!"] : [spokenCheer]); }, 700);
           setScreen("celebration");
           setGamesPlayed(newGames);
           setStreak(offer ? 0 : newStreak);
@@ -1985,7 +2006,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
       /* ----- taps ----- */
       var reveal = function(i) { var nr = new Set(revealed); nr.add(i); setRevealed(nr); return nr; };
-      var missed = function(msg) { setWrong(function(w) { return w + 1; }); if (msg) { showToast(msg); speak(msg); } };
+      var missed = function(parts) { setWrong(function(w) { return w + 1; }); if (parts) { parts = Array.isArray(parts) ? parts : [parts]; showToast(parts.join(" ")); say(parts); } };
 
       var handleTap = function(i) {
         if (!round || gameWon || locked || previewing || screen !== "playing") return;
@@ -1998,17 +2019,17 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
             if (revealed.has(i)) return;
             nr = reveal(i);
             if (card.isEmpty) { snd.playEmptySound(); return; }
-            soundFor(card); sayName(card); showToast(fill(pick(FIND_MESSAGES), card.animal));
+            soundFor(card); say(["Peek-a-boo, " + card.animal.name + "!"]); showToast(fill(pick(FIND_MESSAGES), card.animal));
             if (round.cards.every(function(c, k) { return c.isEmpty || nr.has(k); })) win();
             return;
           case "hideaway":
             if (revealed.has(i)) return;
             nr = reveal(i);
-            if (card.isEmpty) { snd.playEmptySound(); missed("Not there! Where’s " + t.name + "?"); return; }
-            soundFor(card); sayName(card); showToast("There you are, " + t.name + "!"); win();
+            if (card.isEmpty) { snd.playEmptySound(); missed(["Not there!", "Where did " + t.name + " go?"]); return; }
+            soundFor(card); say(["There you are, " + t.name + "!"]); showToast("There you are, " + t.name + "!"); win();
             return;
           case "sayhi":
-            soundFor(card); sayName(card);
+            soundFor(card); say(["Hi " + card.animal.name + "!"]);
             nr = reveal(i);
             showToast("Hi " + card.animal.name + "! 👋");
             if (nr.size >= round.cards.length) win();
@@ -2016,32 +2037,31 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
           case "detective": case "safari":
             if (revealed.has(i)) return;
             reveal(i); soundFor(card);
-            if (i === round.answer) { sayName(card); showToast("There you are, " + t.name + "!"); win(); return; }
-            msg = L === "safari" ? fill(pick(SOUND_WRONG_MESSAGES), card.animal, t) : fill(pick(TARGET_WRONG_MESSAGES), card.animal, t);
-            missed(msg);
+            if (i === round.answer) { say(["There you are, " + t.name + "!"]); showToast("There you are, " + t.name + "!"); win(); return; }
+            missed(L === "safari" ? ["That’s " + card.animal.name + "!", "Listen again!"] : ["That’s " + card.animal.name + "!", "Where’s " + t.name + "?"]);
             if (L === "safari") setTimeout(function() { snd.playAnimalSound(t.id); }, 1400);
             return;
           case "matchme": case "shadow":
             soundFor(card);
-            if (i === round.answer) { reveal(i); sayName(card); showToast("That’s it! " + t.name + "!"); win(); return; }
-            missed("That’s " + card.animal.name + ". " + (L === "shadow" ? "Look at the shape!" : "Find the one like this!"));
+            if (i === round.answer) { reveal(i); say(["That’s it!", t.name + "!"]); showToast("That’s it! " + t.name + "!"); win(); return; }
+            missed(["That’s " + card.animal.name + "!", L === "shadow" ? "Look at the shape!" : "Find the one that looks the same."]);
             return;
           case "biglittle":
             soundFor(card);
             if (i === round.answer) { reveal(i); showToast("The " + round.size + " " + t.name.toLowerCase() + "!"); speak("The " + round.size + " one!"); win(); return; }
-            missed("That’s the " + (round.size === "big" ? "little" : "big") + " one. Tap the " + round.size + " " + t.name.toLowerCase() + "!");
+            missed(["That’s the " + (round.size === "big" ? "little" : "big") + " one.", "Tap the " + round.size + " " + t.name]);
             return;
           case "dressup":
             if (revealed.has(i)) return;
-            nr = reveal(i); soundFor(card); sayName(card);
+            nr = reveal(i); soundFor(card); say([card.accessory.name + "!", pick(SILLY_LINES)]);
             showToast(fill(pick(SILLY_MESSAGES), card.accessory));
             if (nr.size >= round.cards.length) win();
             return;
           case "colors":
             if (revealed.has(i)) return;
-            if (i === round.answer) { reveal(i); soundFor(card); sayName(card); showToast(round.color.name.charAt(0).toUpperCase() + round.color.name.slice(1) + "! Peek-a-boo, " + card.animal.name + "!"); win(); return; }
+            if (i === round.answer) { reveal(i); soundFor(card); say([round.color.name + "!", "Peek-a-boo, " + card.animal.name + "!"]); showToast(round.color.name.charAt(0).toUpperCase() + round.color.name.slice(1) + "! Peek-a-boo, " + card.animal.name + "!"); win(); return; }
             snd.playEmptySound();
-            missed("That’s the " + card.color.name + " one. Find " + round.color.name + "!");
+            missed(["That’s the " + card.color.name + " one.", "Find the " + round.color.name + " gift."]);
             return;
           case "memory": {
             if (faceUp.has(i) || revealed.has(i)) return;
@@ -2061,8 +2081,8 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
           }
           case "different":
             soundFor(card);
-            if (i === round.answer) { reveal(i); sayName(card); showToast(t.name + " is different!"); win(); return; }
-            missed("A " + card.animal.name.toLowerCase() + " too! Which one is different?");
+            if (i === round.answer) { reveal(i); say([t.name + " is different!"]); showToast(t.name + " is different!"); win(); return; }
+            missed(["That’s " + card.animal.name + "!", "Which one is different?"]);
             return;
           case "counting":
             if (revealed.has(i)) return;
@@ -2076,18 +2096,17 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
             if (i === round.answer) { reveal(i); snd.playCount(round.count); speak(String(round.count) + "! That’s right!"); showToast(round.count + "! That’s right!"); win(); return; }
             snd.playEmptySound();
             var counting = []; for (var c = 1; c <= round.count; c++) counting.push(c);
-            missed("That’s " + card.n + ". Let’s count: " + counting.join(", "));
-            snd.playCount(round.count);
+            missed([String(card.n) + ".", "Let’s count!"].concat(counting.map(String)));
             return;
           case "pattern":
             soundFor(card);
-            if (i === round.answer) { reveal(i); sayName(card); showToast(t.name + " comes next!"); win(); return; }
-            missed("Hmm, look again. " + round.sequence.map(function(a) { return a.name; }).join(", ") + "...");
+            if (i === round.answer) { reveal(i); say([t.name + " comes next!"]); showToast(t.name + " comes next!"); win(); return; }
+            missed(["Hmm, look again."].concat(round.sequence.map(function(a) { return a.name + "."; })));
             return;
           case "letters":
             soundFor(card);
             if (i === round.answer) { reveal(i); speak(round.letter + " is for " + t.name + "!"); showToast(round.letter + " is for " + t.name + "!"); win(); return; }
-            missed(card.animal.name + " starts with " + card.animal.name.charAt(0).toUpperCase() + ". Find " + round.letter + "!");
+            missed(["That’s " + card.animal.name + "!", round.letter + " is for " + t.name + ". Find " + t.name + "!"]);
             return;
           case "sort":
             if (sorted[i]) return;
@@ -2108,7 +2127,7 @@ function(a,b,c){if(!Vd(b))throw Error(n(200));return Wd(null,a,b,!1,c)};Q.unmoun
           if (Object.keys(ns).length >= round.cards.length) win();
         } else {
           snd.playEmptySound();
-          missed(card.animal.name + " goes in the " + card.bin + "!");
+          missed(["Not there!", card.animal.name + " goes in the " + card.bin + "!"]);
         }
       };
       var binUnder = function(x, y) {

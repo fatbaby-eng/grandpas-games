@@ -1,31 +1,35 @@
 # Peek-a-Boo: what's left to record
 
-As of December 2, 2026 the voice is complete: all 138 lines are recorded, verified, and built into the game. What follows is optional.
+As of December 2, 2026: 138 of 234 voice lines are recorded. The remaining 96 are the **Feedback** tier, the lines the game used to make up on the spot in the phone's voice. `RECORD-NEXT-lines.txt` has them bare, one per line with a break, in this order. One long take is fine; group reads work (all nine "Peek-a-boo" lines in a row, then all nine "There you are", and so on).
 
-## Voice lines (13)
+## Feedback (96)
 
-| # | Line to read | Save as |
-|---|---|---|
-| 1 | Where did Frecord take over. Same folder, same build.
+Nine friends each (Duck, Piggy, Owl, Horse, Sheep, Tractor, Train, Firetruck, Dino):
 
-| Make this | Save as |
-|---|---|
-| Quack! Quack! | `sfx_duck` |
-| Oink, oink! | `sfx_pig` |
-| Hoo, hoo! (low and soft) | `sfx_owl` |
-| Neigh! (a whinny) | `sfx_horse` |
-| Baa-aa! | `sfx_sheep` |
-| Putt-putt-putt (an engine, about a second) | `sfx_tractor` |
-| Choo-choo! Woo-woo! (the whistle) | `sfx_train` |
-| Wee-oo, wee-oo! (a siren, two swoops) | `sfx_firetruck` |
-| Rawr! (big but friendly) | `sfx_dino` |
-| Ding! (a happy note; a toy xylophone works) | `sfx_chime` |
-| Yaaay! and a clap, about two seconds | `sfx_celebration` |
-| Hmm, not there. (a soft two-note hum) | `sfx_empty` |
-| Psst! (quiet) | `sfx_nudge` |
-| Tick. (a tongue click, very short) | `sfx_flip` |
-| Ding. (one short note; the game repeats it per number) | `sfx_count` |
-| A gentle hum or lullaby, 20 to 40 seconds, that can repeat | `music_loop` |
+- Peek-a-boo, ___!  (every reveal in Discovery and Explorer)
+- There you are, ___!  (found him)
+- Hi ___!  (Say hi)
+- That's ___!  (a wrong tap; friendly, never a buzzer)
+- Where's ___?  (follows "That's Duck!")
+- ___ is different!
+- ___ comes next!
+
+Six colors each (red, blue, green, yellow, purple, pink):
+
+- Red!  (the color, spotted)
+- That's the red one.
+
+Plus "That's Baker!" for the letters level.
+
+Nine fixed: Not there! · Listen again! · That's it! · Look at the shape! · That's the big one. · That's the little one. · Let's count! · Hmm, look again. · Three clean rounds in a row!
+
+Eight cheers: Way to go, Baker! · Baker found them all! · Grandpa's so proud! · You did it, Baker! · Amazing, Baker! · Baker counted them all! · What a counter, Baker! · Baker said hi to everyone!
+
+Three dress-up giggles: Baker looks so silly! · Looking fancy, Baker! · So cute, Baker!
+
+## Sounds and music (optional, 16)
+
+Quack, oink, hoot, neigh, baa, engine, whistle, siren, roar, the chime, the cheer, the empty-spot hum, the psst, the flip tick, the count ding, and a music loop. File names and notes are the last tier of `voice-script.html`.
 
 ## Then
 
@@ -33,4 +37,4 @@ As of December 2, 2026 the voice is complete: all 138 lines are recorded, verifi
 node tools/voice-build.js recordings/clips index.html
 ```
 
-For a single long take, run `tools/transcribe.py`, `tools/pick-takes.py`, and `tools/verify-clips.py` first (see README), or send me the take and I'll do it.
+For a long take: `tools/transcribe.py`, `tools/pick-takes.py`, `tools/verify-clips.py` (see README), or send me the take.
