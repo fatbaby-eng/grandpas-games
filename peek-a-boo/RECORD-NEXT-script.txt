@@ -1,0 +1,134 @@
+BAKER'S PEEK-A-BOO WORLD
+Recording script, session 4 (December 2026)
+13 voice lines. One take is fine: say the slate, a beat, the line, a beat.
+Warm, slow, smiling. Talking to Baker across the kitchen table.
+
+------------------------------------------------------------
+
+ 1  [slate: where did firetruck go]
+
+    Where did Firetruck go?
+
+    (real peek-a-boo voice; this one got cut off last time)
+
+------------------------------------------------------------
+
+ 2  [slate: find the red gift]
+
+    Find the red gift!
+
+------------------------------------------------------------
+
+ 3  [slate: find the blue gift]
+
+    Find the blue gift!
+
+------------------------------------------------------------
+
+ 4  [slate: dino]
+
+    Dino!
+
+    (like you just spotted him; this one plays on every tap,
+     so do two or three and keep the best)
+
+------------------------------------------------------------
+
+ 5  [slate: find dino]
+
+    Find Dino!
+
+------------------------------------------------------------
+
+ 6  [slate: watch dino hide]
+
+    Watch Dino hide!
+
+    (a stage whisper)
+
+------------------------------------------------------------
+
+ 7  [slate: where did dino go]
+
+    Where did Dino go?
+
+    (real peek-a-boo voice)
+
+------------------------------------------------------------
+
+ 8  [slate: tap the big dino]
+
+    Tap the big Dino!
+
+    (big voice on "big")
+
+------------------------------------------------------------
+
+ 9  [slate: tap the little dino]
+
+    Tap the little Dino!
+
+    (little voice on "little")
+
+------------------------------------------------------------
+
+10  [slate: two dinos a pair]
+
+    Two dinos! A pair!
+
+------------------------------------------------------------
+
+11  [slate: dino goes in the barn]
+
+    Dino goes in the barn!
+
+------------------------------------------------------------
+
+12  [slate: d is for dino find dino]
+
+    D is for Dino. Find Dino!
+
+    (say the letter, a tiny pause, then the name)
+
+------------------------------------------------------------
+
+13  [slate: d is for dino]
+
+    D is for Dino!
+
+------------------------------------------------------------
+
+That's the voice done.
+
+
+OPTIONAL: SOUNDS AND MUSIC
+The game makes these with beeps today. Anything you record takes over.
+Same slate idea. Keep each under two seconds except the music.
+
+ S1  [slate: sfx duck]          Quack! Quack!
+ S2  [slate: sfx pig]           Oink, oink!
+ S3  [slate: sfx owl]           Hoo, hoo!                (low and soft)
+ S4  [slate: sfx horse]         Neigh!                   (a whinny)
+ S5  [slate: sfx sheep]         Baa-aa!
+ S6  [slate: sfx tractor]       Putt-putt-putt-putt      (an engine, about a second)
+ S7  [slate: sfx train]         Choo-choo! Woo-woo!      (the whistle)
+ S8  [slate: sfx firetruck]     Wee-oo, wee-oo!          (a siren, two swoops)
+ S9  [slate: sfx dino]          Rawr!                    (big but friendly, not scary)
+S10  [slate: sfx chime]         Ding!                    (one happy note, or three rising;
+                                                          a toy xylophone works)
+S11  [slate: sfx celebration]   Yaaay!  (clap clap clap) (about two seconds)
+S12  [slate: sfx empty]         Hmm, not there.          (a soft two-note hum, or "uh-oh")
+S13  [slate: sfx nudge]         Psst!                    (quiet)
+S14  [slate: sfx flip]          Tick.                    (a tongue click, very short)
+S15  [slate: sfx count]         Ding.                    (one short note; the game repeats it
+                                                          once per number)
+S16  [slate: music loop]        a gentle hum or lullaby, 20 to 40 seconds, that can repeat
+                                                         (plays softly during play; optional)
+
+------------------------------------------------------------
+
+AFTER
+Export the take (or the clips) and put them under recordings/raw/.
+If you export one file per line, name each one by its slate with underscores
+(where_did_firetruck_go, sfx_duck, music_loop). If it's one long take, send
+it over and I'll cut and verify it. Then: node tools/voice-build.js recordings/clips index.html
