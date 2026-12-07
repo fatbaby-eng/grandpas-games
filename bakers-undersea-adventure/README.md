@@ -191,6 +191,10 @@ current clip.
 - Hint text in the bubble is attributed to Coral, the designated hint character.
 - `pygame-ce` is the target; stock `pygame` 2.x also works.
 
+## Backlog
+
+Future ideas, including a music-making side quest, live in `BACKLOG.md`.
+
 ## Not in v1 (by design)
 
 Voice acting is supported but no clips ship. No controller support, no
