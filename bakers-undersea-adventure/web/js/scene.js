@@ -154,7 +154,7 @@
         radius += Math.sin(this.t * 3) * 8;
         if (!this.darkCv) { this.darkCv = document.createElement("canvas"); this.darkCv.width = B.W; this.darkCv.height = B.PLAY_H; }
         const d = this.darkCv.getContext("2d");
-        d.globalCompositeOperation = "source-over"; d.fillStyle = "rgba(0,5,20,0.84)"; d.fillRect(0, 0, B.W, B.PLAY_H);
+        d.globalCompositeOperation = "source-over"; d.fillStyle = "rgba(0,5,20,0.74)"; d.fillRect(0, 0, B.W, B.PLAY_H);
         d.globalCompositeOperation = "destination-out";
         const cut = (x, y, r, strength) => { const gr = d.createRadialGradient(x, y, r * 0.25, x, y, r); gr.addColorStop(0, `rgba(0,0,0,${strength})`); gr.addColorStop(1, "rgba(0,0,0,0)"); d.fillStyle = gr; d.fillRect(x - r, y - r, r * 2, r * 2); };
         cut(px, py, radius, 1);

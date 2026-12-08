@@ -154,9 +154,14 @@
         const s = Math.max(B.W / im.naturalWidth, B.H / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s;
         ctx.drawImage(im, (B.W - dw) / 2, (B.H - dh) / 2, dw, dh);
         // title in the open water top-left, buttons bottom-left, Baker stays visible on the right
-        B.text(ctx, "Baker's", 70, 48, { size: 50, weight: 700, color: "#fff6dc", stroke: B.Art.OUT, strokeWidth: 9 });
-        B.text(ctx, "Undersea", 70, 100, { size: 82, weight: 700, color: "#ffd84d", stroke: B.Art.OUT, strokeWidth: 11 });
-        B.text(ctx, "Adventure", 70, 186, { size: 82, weight: 700, color: "#ffd84d", stroke: B.Art.OUT, strokeWidth: 11 });
+        const logoName = B.Art.Images.find("ui/logo.png", "ui/logo.webp");
+        const logo = logoName && B.Art.Images.get(logoName);
+        if (logo) { const lw = 460, lh = logo.naturalHeight * (lw / logo.naturalWidth); ctx.save(); ctx.shadowColor = "rgba(0,20,50,0.45)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6; ctx.drawImage(logo, 50, 30, lw, lh); ctx.restore(); }
+        else {
+          B.text(ctx, "Baker's", 70, 48, { size: 50, weight: 700, color: "#fff6dc", stroke: B.Art.OUT, strokeWidth: 9 });
+          B.text(ctx, "Undersea", 70, 100, { size: 82, weight: 700, color: "#ffd84d", stroke: B.Art.OUT, strokeWidth: 11 });
+          B.text(ctx, "Adventure", 70, 186, { size: 82, weight: 700, color: "#ffd84d", stroke: B.Art.OUT, strokeWidth: 11 });
+        }
         this.titleButtons[0].rect = [90, 560, 300, 58]; this.titleButtons[1].rect = [90, 630, 300, 58];
         this.titleButtons[1].enabled = B.Save.exists();
         for (const b of this.titleButtons) b.draw(ctx, this.input.x, this.input.y, 30);

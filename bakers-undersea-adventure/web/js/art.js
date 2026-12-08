@@ -299,6 +299,15 @@
   }
   function exitSign(ctx, w, h, hs) {
     const dir = hs.rect[0] < 200 ? -1 : hs.rect[0] > 1000 ? 1 : 0;
+    const painted = Images.find("props/signpost.png", "props/signpost.webp");
+    const pim = painted && Images.get(painted);
+    if (pim) {
+      // painted post: arrow board points right; mirror it for exits on the left
+      const s = Math.min(w / pim.naturalWidth, h / pim.naturalHeight), dw = pim.naturalWidth * s, dh = pim.naturalHeight * s;
+      ctx.save(); ctx.translate(w / 2, h); if (dir < 0) ctx.scale(-1, 1); ctx.drawImage(pim, -dw / 2, -dh, dw, dh); ctx.restore();
+      B.text(ctx, hs.label || "", w / 2 + (dir < 0 ? 4 : -4), h - dh + dh * 0.17, { size: 17, weight: 700, align: "center", color: "#4a3012" });
+      return;
+    }
     // post
     ctx.beginPath(); ctx.rect(w / 2 - 6, h * 0.35, 12, h * 0.65); fillStroke(ctx, "#8b5a2b");
     // arrow board
@@ -426,9 +435,18 @@
   }
 
   // ---------------------------------------------------------------- cursors
+  const CURSOR_HOT = { arrow: [0.08, 0.05], hand: [0.35, 0.05], eye: [0.5, 0.5], talk: [0.2, 0.95], exit: [0.5, 0.5] };
   function drawCursor(ctx, kind, x, y, iconId) {
     ctx.save(); ctx.translate(x, y); ctx.lineWidth = 3; ctx.strokeStyle = OUT; ctx.lineJoin = "round";
     if (kind === "item" && iconId) { drawIcon(ctx, iconId, -22, -22, 44); ctx.restore(); return; }
+    const painted = kind !== "item" && Images.find(`ui/cursor_${kind}.png`, `ui/cursor_${kind}.webp`);
+    const pim = painted && Images.get(painted);
+    if (pim) {
+      const size = 44, sc = size / Math.max(pim.naturalWidth, pim.naturalHeight), dw = pim.naturalWidth * sc, dh = pim.naturalHeight * sc;
+      const hot = CURSOR_HOT[kind] || [0.5, 0.5];
+      ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2;
+      ctx.drawImage(pim, -dw * hot[0], -dh * hot[1], dw, dh); ctx.restore(); return;
+    }
     switch (kind) {
       case "hand": ctx.beginPath(); B.roundRect(ctx, -10, -2, 22, 20, 7); fillStroke(ctx, "#fff"); for (let i = 0; i < 4; i++) { ctx.beginPath(); B.roundRect(ctx, -9 + i * 6, -16 + (i ? 0 : 6), 5, 16, 2.5); fillStroke(ctx, "#fff", 2); } break;
       case "eye": ctx.beginPath(); ctx.moveTo(-18, 0); ctx.quadraticCurveTo(0, -16, 18, 0); ctx.quadraticCurveTo(0, 16, -18, 0); fillStroke(ctx, "#fff"); circle(ctx, 0, 0, 6, "#4a9ee0", 2); circle(ctx, 0, 0, 2.5, OUT, 1); break;

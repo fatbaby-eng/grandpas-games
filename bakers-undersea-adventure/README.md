@@ -11,10 +11,10 @@ no timer, and no way to get stuck.
 
 ## Two ways to play
 
-- **In the browser**: open `web/index.html`. No install. This is the version
-  getting the painted storybook art: the title screen, Kelp Forest background
-  and six characters are painted already; the rest is on the generation sheet
-  in `art/GEMINI_PROMPTS.md`. See `web/README.md`.
+- **In the browser**: open `web/index.html`. No install. Fully painted:
+  every background, character, item, prop, cursor and the logo are storybook
+  art generated from the prompt sheet in `art/gemini-prompts.html` and cut out
+  by `tools/import_gemini.py`. See `web/README.md`.
 - **Python / pygame**: the original build, below. Both share the same JSON content.
 
 ## Running the Python version

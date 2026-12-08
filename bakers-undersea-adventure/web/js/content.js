@@ -353,8 +353,8 @@ window.BUA_CONTENT = {
      ],
      "to": "sunken_ship",
      "spawn": [
-      1120,
-      540
+      1000,
+      585
      ]
     },
     {
@@ -553,11 +553,11 @@ window.BUA_CONTENT = {
    "walkable": [
     [
      40,
-     420
+     440
     ],
     [
      1240,
-     420
+     440
     ],
     [
      1240,
@@ -632,14 +632,14 @@ window.BUA_CONTENT = {
      "id": "bubble_machine",
      "type": "object",
      "rect": [
-      1000,
-      330,
-      140,
-      230
+      980,
+      320,
+      150,
+      240
      ],
      "walk_to": [
-      930,
-      560
+      900,
+      570
      ],
      "prop": "rect",
      "label": "bubble machine",
@@ -883,10 +883,10 @@ window.BUA_CONTENT = {
      "id": "sleepy_fish",
      "type": "humor",
      "rect": [
-      380,
-      190,
-      80,
-      46
+      330,
+      170,
+      110,
+      70
      ],
      "label": "sleepy fish",
      "color": [
@@ -904,10 +904,10 @@ window.BUA_CONTENT = {
      "id": "tickly_kelp",
      "type": "humor",
      "rect": [
-      590,
-      130,
-      50,
-      130
+      560,
+      120,
+      110,
+      200
      ],
      "label": "kelp",
      "color": [
@@ -1028,11 +1028,11 @@ window.BUA_CONTENT = {
    "walkable": [
     [
      40,
-     410
+     450
     ],
     [
      1240,
-     410
+     450
     ],
     [
      1240,
@@ -1044,8 +1044,8 @@ window.BUA_CONTENT = {
     ]
    ],
    "spawn": [
-    1120,
-    540
+    1000,
+    585
    ],
    "hotspots": [
     {
@@ -1053,14 +1053,14 @@ window.BUA_CONTENT = {
      "type": "npc",
      "character": "clam",
      "rect": [
-      470,
-      370,
-      130,
-      120
+      330,
+      450,
+      140,
+      130
      ],
      "walk_to": [
-      630,
-      570
+      500,
+      590
      ],
      "counter": "clam_talks",
      "dialogue": [
@@ -1131,14 +1131,14 @@ window.BUA_CONTENT = {
      "id": "chest",
      "type": "object",
      "rect": [
-      820,
-      540,
-      120,
-      76
+      600,
+      480,
+      130,
+      90
      ],
      "walk_to": [
-      770,
-      590
+      560,
+      600
      ],
      "prop": "rect",
      "label": "locked chest",
@@ -1177,14 +1177,14 @@ window.BUA_CONTENT = {
      "id": "chest_open",
      "type": "object",
      "rect": [
-      820,
-      540,
-      120,
-      76
+      600,
+      480,
+      130,
+      90
      ],
      "walk_to": [
-      770,
-      590
+      560,
+      600
      ],
      "prop": "rect",
      "label": "open chest",
@@ -1203,14 +1203,14 @@ window.BUA_CONTENT = {
      "type": "item",
      "item": "pearl",
      "rect": [
-      860,
-      500,
+      645,
+      455,
       40,
       40
      ],
      "walk_to": [
-      800,
-      590
+      600,
+      600
      ],
      "visible_if": {
       "flag": "chest_open"
@@ -1220,14 +1220,14 @@ window.BUA_CONTENT = {
      "id": "treasure_door",
      "type": "object",
      "rect": [
-      1030,
-      280,
-      130,
-      270
+      1000,
+      150,
+      150,
+      310
      ],
      "walk_to": [
-      980,
-      570
+      1040,
+      560
      ],
      "prop": "rect",
      "label": "treasure room door",
@@ -1262,20 +1262,21 @@ window.BUA_CONTENT = {
         }
        ]
       }
-     }
+     },
+     "in_background": true
     },
     {
      "id": "treasure_room",
      "type": "object",
      "rect": [
-      1030,
-      280,
-      130,
-      270
+      995,
+      140,
+      160,
+      325
      ],
      "walk_to": [
-      980,
-      570
+      1040,
+      560
      ],
      "prop": "rect",
      "label": "treasure room",
@@ -1294,14 +1295,14 @@ window.BUA_CONTENT = {
      "type": "item",
      "item": "lantern",
      "rect": [
-      1050,
+      1010,
       470,
-      46,
-      46
+      48,
+      48
      ],
      "walk_to": [
-      1000,
-      570
+      960,
+      580
      ],
      "visible_if": {
       "flag": "treasure_room_open"
@@ -1312,14 +1313,14 @@ window.BUA_CONTENT = {
      "type": "item",
      "item": "crowbar",
      "rect": [
-      1110,
-      525,
-      46,
-      46
+      1070,
+      520,
+      48,
+      48
      ],
      "walk_to": [
-      1060,
-      580
+      1020,
+      600
      ],
      "visible_if": {
       "flag": "treasure_room_open"
@@ -1330,14 +1331,14 @@ window.BUA_CONTENT = {
      "type": "item",
      "item": "glasses",
      "rect": [
-      1060,
-      580,
-      42,
-      42
+      1120,
+      470,
+      44,
+      44
      ],
      "walk_to": [
-      1010,
-      600
+      1070,
+      580
      ],
      "visible_if": {
       "flag": "treasure_room_open"
@@ -1347,10 +1348,10 @@ window.BUA_CONTENT = {
      "id": "to_reef",
      "type": "exit",
      "rect": [
-      1170,
-      400,
-      110,
-      240
+      1180,
+      380,
+      100,
+      250
      ],
      "prop": "arrow",
      "label": "Coral Reef",
@@ -1370,10 +1371,10 @@ window.BUA_CONTENT = {
      "type": "humor",
      "character": "pip",
      "rect": [
-      660,
-      520,
-      56,
-      40
+      760,
+      540,
+      60,
+      44
      ],
      "speaker": "pip",
      "text": [
@@ -1386,10 +1387,10 @@ window.BUA_CONTENT = {
      "id": "wheel",
      "type": "humor",
      "rect": [
-      290,
-      240,
-      96,
-      96
+      150,
+      190,
+      170,
+      240
      ],
      "label": "ship's wheel",
      "color": [
@@ -1400,16 +1401,17 @@ window.BUA_CONTENT = {
      "text": [
       "The ship's wheel spins! Nothing happens, because the ship is at the bottom of the sea.",
       "Hard to starboard! ...We're still here."
-     ]
+     ],
+     "in_background": true
     },
     {
      "id": "porthole",
      "type": "humor",
      "rect": [
-      760,
-      210,
-      74,
-      74
+      395,
+      195,
+      105,
+      115
      ],
      "label": "porthole",
      "color": [
@@ -1420,16 +1422,17 @@ window.BUA_CONTENT = {
      "text": [
       "A fish peeks through the porthole from the OUTSIDE. 'Nice place,' it says.",
       "The porthole is a little window. The view is: more water."
-     ]
+     ],
+     "in_background": true
     },
     {
      "id": "barrel",
      "type": "humor",
      "rect": [
-      190,
-      560,
-      74,
-      70
+      320,
+      340,
+      110,
+      160
      ],
      "label": "barrel",
      "color": [
@@ -1440,7 +1443,8 @@ window.BUA_CONTENT = {
      "text": [
       "A barrel. It says 'PICKLES'. There are no pickles. Only disappointment.",
       "Something inside the barrel giggles. Then stops. Then giggles again."
-     ]
+     ],
+     "in_background": true
     }
    ],
    "hints": [
@@ -1546,11 +1550,11 @@ window.BUA_CONTENT = {
    "walkable": [
     [
      40,
-     420
+     470
     ],
     [
      1240,
-     420
+     470
     ],
     [
      1240,
@@ -1563,7 +1567,7 @@ window.BUA_CONTENT = {
    ],
    "spawn": [
     140,
-    540
+    560
    ],
    "on_enter_once": [
     {
@@ -1581,14 +1585,14 @@ window.BUA_CONTENT = {
      "type": "npc",
      "character": "bill",
      "rect": [
+      520,
+      170,
       560,
-      150,
-      540,
       300
      ],
      "walk_to": [
       480,
-      560
+      570
      ],
      "facing": "left",
      "counter": "bill_talks",
@@ -1670,7 +1674,7 @@ window.BUA_CONTENT = {
      ],
      "walk_to": [
       930,
-      570
+      580
      ],
      "prop": "blob",
      "label": "stuck shell",
@@ -1771,10 +1775,10 @@ window.BUA_CONTENT = {
      "id": "glow_mushrooms",
      "type": "humor",
      "rect": [
-      190,
-      560,
-      90,
-      56
+      30,
+      390,
+      170,
+      200
      ],
      "label": "glowing mushrooms",
      "color": [
@@ -1785,13 +1789,14 @@ window.BUA_CONTENT = {
      "text": [
       "Glowing mushrooms! One of them is glowing a little harder to show off.",
       "The mushrooms blink in a pattern. I think they're telling a joke."
-     ]
+     ],
+     "in_background": true
     },
     {
      "id": "echo_spot",
      "type": "humor",
      "rect": [
-      380,
+      420,
       190,
       90,
       90
@@ -1918,11 +1923,11 @@ window.BUA_CONTENT = {
    "walkable": [
     [
      40,
-     430
+     440
     ],
     [
      1240,
-     430
+     440
     ],
     [
      1240,
@@ -1943,14 +1948,14 @@ window.BUA_CONTENT = {
      "type": "npc",
      "character": "dj",
      "rect": [
-      530,
-      230,
-      180,
-      180
+      560,
+      225,
+      160,
+      170
      ],
      "walk_to": [
-      620,
-      570
+      640,
+      560
      ],
      "counter": "dj_talks",
      "dialogue": [
@@ -1998,10 +2003,10 @@ window.BUA_CONTENT = {
      "id": "stage",
      "type": "object",
      "rect": [
-      430,
-      410,
-      380,
-      30
+      455,
+      200,
+      365,
+      220
      ],
      "prop": "rect",
      "label": "stage",
@@ -2010,20 +2015,21 @@ window.BUA_CONTENT = {
       80,
       120
      ],
-     "examine": "The big stage. The Great Conch Shell goes right in the middle, where everyone can hear it hum."
+     "examine": "The big stage. The Great Conch Shell goes right in the middle, where everyone can hear it hum.",
+     "in_background": true
     },
     {
      "id": "dance_floor",
      "type": "object",
      "rect": [
-      850,
-      520,
-      230,
-      80
+      870,
+      420,
+      320,
+      115
      ],
      "walk_to": [
-      965,
-      600
+      830,
+      580
      ],
      "prop": "rect",
      "label": "dance floor",
@@ -2051,16 +2057,17 @@ window.BUA_CONTENT = {
         }
        ]
       }
-     ]
+     ],
+     "in_background": true
     },
     {
      "id": "cookie_table",
      "type": "object",
      "rect": [
-      200,
-      500,
-      130,
-      70
+      230,
+      490,
+      140,
+      80
      ],
      "prop": "rect",
      "label": "cookie table",
@@ -2100,10 +2107,10 @@ window.BUA_CONTENT = {
      "id": "balloon",
      "type": "humor",
      "rect": [
-      1090,
-      190,
-      80,
-      100
+      1185,
+      290,
+      90,
+      120
      ],
      "label": "balloon",
      "color": [
@@ -2114,16 +2121,17 @@ window.BUA_CONTENT = {
      "text": [
       "A balloon! Underwater balloons float DOWN. Nobody knows why.",
       "The balloon squeaks when I poke it. It sounds offended."
-     ]
+     ],
+     "in_background": true
     },
     {
      "id": "snack_stall",
      "type": "humor",
      "rect": [
-      150,
-      320,
-      170,
-      140
+      100,
+      215,
+      220,
+      250
      ],
      "label": "snack stall",
      "color": [
@@ -2135,16 +2143,17 @@ window.BUA_CONTENT = {
       "Kelp dogs! Sea-salt popcorn! Plankton on a stick!",
       "The snack stall sells 'water'. Business is slow.",
       "A sign says: 'Try our famous sandwich.' Shelly would love that."
-     ]
+     ],
+     "in_background": true
     },
     {
      "id": "speakers",
      "type": "humor",
      "rect": [
-      370,
-      310,
-      120,
-      130
+      340,
+      410,
+      100,
+      120
      ],
      "label": "speakers",
      "color": [
@@ -2161,8 +2170,8 @@ window.BUA_CONTENT = {
      "id": "confetti_cannon",
      "type": "humor",
      "rect": [
-      990,
-      460,
+      760,
+      470,
       100,
       60
      ],
