@@ -1,0 +1,200 @@
+{
+ "title": "Lost Island Drums",
+ "bpm": 96,
+ "beatsPerBar": 4,
+ "beatSec": 0.625,
+ "barSec": 2.5,
+ "sixteenthSec": 0.15625,
+ "bars": 32,
+ "loopSec": 80.0,
+ "loopSamples44100": 3528000,
+ "firstBeatSec": 0,
+ "tempoChanges": "none: 96 BPM the whole way. Only the feel changes (footsteps, groove, hush, build, hit, chase).",
+ "sections": [
+  {
+   "name": "Footsteps",
+   "bar": 0,
+   "bars": 8,
+   "sec": 0.0,
+   "endSec": 20.0,
+   "feel": "big low drums like footsteps",
+   "animate": "Sneaking through the jungle: a big drum heartbeat (BOOM on beat 1, a softer boom on the 'and' of 2, BOOM on beat 3), a creeping marimba, frogs and rattles. The wooden flute starts the tune at bar 4 (10.0 s)."
+  },
+  {
+   "name": "Trail",
+   "bar": 8,
+   "bars": 8,
+   "sec": 20.0,
+   "endSec": 40.0,
+   "feel": "groove",
+   "animate": "On the trail: the full groove. Big drum heartbeat, hand drums, shaker, woodblock ticks on the 'and' of 1 and 3, the flute tune. Fireflies twinkle at the end of bars 11 and 15."
+  },
+  {
+   "name": "Hush",
+   "bar": 16,
+   "bars": 2,
+   "sec": 40.0,
+   "endSec": 45.0,
+   "feel": "near silence",
+   "animate": "What's that? One deep boom at 40.0 s, then almost nothing: a woodblock ticking on each beat, strange pings, frogs and an owl (43.1 s). Good for characters freezing and looking around."
+  },
+  {
+   "name": "Here It Comes",
+   "bar": 18,
+   "bars": 4,
+   "sec": 45.0,
+   "endSec": 55.0,
+   "feel": "crescendo",
+   "animate": "The build: the big drum plays quarters (45.0 s), then 8ths (47.5 s), then 16ths (50.0 s), then a roll that gets louder (52.5 s). Strings climb a half step every two beats. A whoosh rises into the hit. The roll stops dead on beat 4 of bar 21 (54.375 s): one beat of silence, the gasp."
+  },
+  {
+   "name": "Big Hit",
+   "bar": 22,
+   "bars": 2,
+   "sec": 55.0,
+   "endSec": 60.0,
+   "feel": "the payoff",
+   "animate": "The big drum hit. Six heavy hits with horns, piano and drums together (55.0 s to 57.2 s), then five quicker hits stepping down (57.5 s to 58.75 s), a little bongo pickup (59.375 s), then the chase drops in."
+  },
+  {
+   "name": "Chase",
+   "bar": 24,
+   "bars": 6,
+   "sec": 60.0,
+   "endSec": 75.0,
+   "feel": "running",
+   "animate": "The chase: big drum on every beat, claps on 2 and 4, woodblocks running in 16ths, the quick marimba riff and the flute on top. Crash at 60.0 s. Bar 29 ends with a drum fill tumbling down (73.75 s)."
+  },
+  {
+   "name": "Tiptoe",
+   "bar": 30,
+   "bars": 2,
+   "sec": 75.0,
+   "endSec": 80.0,
+   "feel": "heartbeat again",
+   "animate": "Tiptoe away: back to the quiet heartbeat and the creeping marimba, leading straight back into bar 0."
+  }
+ ],
+ "heartbeatSteps": {
+  "Footsteps": [
+   0,
+   6,
+   8
+  ],
+  "Trail": [
+   0,
+   6,
+   8
+  ],
+  "Tiptoe": [
+   0,
+   6,
+   8
+  ],
+  "Chase": [
+   0,
+   4,
+   8,
+   10,
+   12
+  ]
+ },
+ "clapBeats": {
+  "Chase": [
+   2,
+   4
+  ]
+ },
+ "buildUp": {
+  "startSec": 40.0,
+  "crescendoSec": 45.0,
+  "eighthsSec": 47.5,
+  "sixteenthsSec": 50.0,
+  "rollSec": 52.5,
+  "gaspSec": 54.375,
+  "hitSec": 55.0
+ },
+ "bigHits": [
+  55.0,
+  55.46875,
+  55.9375,
+  56.25,
+  56.71875,
+  57.1875
+ ],
+ "quickHits": [
+  57.5,
+  57.8125,
+  58.125,
+  58.4375,
+  58.75
+ ],
+ "dropSec": 60.0,
+ "cues": [
+  {
+   "name": "flute tune starts",
+   "sec": 10.0
+  },
+  {
+   "name": "on the trail, full groove",
+   "sec": 20.0
+  },
+  {
+   "name": "build start: deep boom, then the hush",
+   "sec": 40.0
+  },
+  {
+   "name": "owl in the trees",
+   "sec": 43.125
+  },
+  {
+   "name": "crescendo begins (drums on every beat)",
+   "sec": 45.0
+  },
+  {
+   "name": "drums go to 8ths",
+   "sec": 47.5
+  },
+  {
+   "name": "drums go to 16ths, whoosh rises",
+   "sec": 50.0
+  },
+  {
+   "name": "drum roll",
+   "sec": 52.5
+  },
+  {
+   "name": "gasp: one beat of silence",
+   "sec": 54.375
+  },
+  {
+   "name": "THE HIT (first of six heavy hits, crash)",
+   "sec": 55.0
+  },
+  {
+   "name": "five quick hits stepping down",
+   "sec": 57.5
+  },
+  {
+   "name": "bongo pickup",
+   "sec": 59.375
+  },
+  {
+   "name": "the drop: chase starts (crash)",
+   "sec": 60.0
+  },
+  {
+   "name": "tom fill",
+   "sec": 73.75
+  },
+  {
+   "name": "tiptoe away",
+   "sec": 75.0
+  },
+  {
+   "name": "loop back to footsteps",
+   "sec": 80.0
+  }
+ ],
+ "howToSync": "t = audio.currentTime % 80; beat = floor(t / 0.625) % 4; bar = floor(t / 2.5) % 32; section = last entry in sections with sec <= t. Flash or shake on each time in bigHits and quickHits (hold still during the gasp, 54.375 s to 55.0 s)."
+}

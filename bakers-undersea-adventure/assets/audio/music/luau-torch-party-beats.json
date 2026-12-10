@@ -1,0 +1,115 @@
+{
+ "title": "Luau Torch Party",
+ "bpm": 100,
+ "beatsPerBar": 4,
+ "beatSec": 0.6,
+ "barSec": 2.4,
+ "sixteenthSec": 0.15,
+ "bars": 30,
+ "loopSec": 72.0,
+ "loopSamples44100": 3175200,
+ "firstBeatSec": 0,
+ "tempoChanges": "none: 100 BPM the whole way. Only the feel changes (half-time sway, build, double time).",
+ "sections": [
+  {
+   "name": "Hula",
+   "bar": 0,
+   "bars": 8,
+   "sec": 0.0,
+   "endSec": 19.2,
+   "feel": "half-time sway",
+   "dance": "Gentle hula: hips sway left on beat 1, right on beat 3; hands wave on every beat. Gourd-drum 'dum' on 1 and 3."
+  },
+  {
+   "name": "Hula 2",
+   "bar": 8,
+   "bars": 8,
+   "sec": 19.2,
+   "endSec": 38.4,
+   "feel": "half-time sway",
+   "dance": "Same sway; a steel-guitar swell and vibraphone join. Last bar (bar 15) turns toward the fire dance."
+  },
+  {
+   "name": "Torches",
+   "bar": 16,
+   "bars": 4,
+   "sec": 38.4,
+   "endSec": 48.0,
+   "feel": "build",
+   "dance": "The torches light: a kick on every beat, congas fill in bar by bar, a soft whoosh rises. Log drums wake up in bar 19 (45.6 s)."
+  },
+  {
+   "name": "Fire Dance",
+   "bar": 20,
+   "bars": 8,
+   "sec": 48.0,
+   "endSec": 67.2,
+   "feel": "double time",
+   "dance": "Fire dance: kick and a stamp on every beat, claps on 2 and 4, log drums in running 16ths (one 16th = 0.15 s). Cymbal at 48.0 s is the torches flaring. Bar 27 (64.8 s) is a drum roll: a good place for a torch spin."
+  },
+  {
+   "name": "Cool Down",
+   "bar": 28,
+   "bars": 2,
+   "sec": 67.2,
+   "endSec": 72.0,
+   "feel": "half-time sway",
+   "dance": "Back to the hula sway, softer, leading straight into bar 0."
+  }
+ ],
+ "kickBeats": {
+  "Hula": [
+   1,
+   3
+  ],
+  "Hula 2": [
+   1,
+   3
+  ],
+  "Torches": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "Fire Dance": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "Cool Down": [
+   1,
+   3
+  ]
+ },
+ "clapBeats": {
+  "Fire Dance": [
+   2,
+   4
+  ]
+ },
+ "cues": [
+  {
+   "name": "log drums wake up",
+   "sec": 45.6
+  },
+  {
+   "name": "torches flare (cymbal), fire dance starts",
+   "sec": 48.0
+  },
+  {
+   "name": "drum roll, torch spin",
+   "sec": 64.8
+  },
+  {
+   "name": "cool down",
+   "sec": 67.2
+  },
+  {
+   "name": "loop back to the hula",
+   "sec": 72.0
+  }
+ ],
+ "howToSync": "t = audio.currentTime % 72; beat = floor(t / 0.6) % 4; bar = floor(t / 2.4) % 30; section = last entry in sections with sec <= t. Sway on beats 1 and 3 in the hula sections; stamp on every beat and flicker the torches on each 16th (0.15 s) in the fire dance."
+}
